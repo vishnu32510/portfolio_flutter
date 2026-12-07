@@ -17,7 +17,7 @@ function getStatusCopy(status) {
       pulse: false,
       showPlayIcon: false,
       ribbonLabel: 'Wedding Livestream • Link Coming Soon',
-      ribbonShort: 'Livestream • Link Coming Soon',
+      ribbonShort: 'Live Link Coming Soon',
       ribbonCta: 'Details',
       heroCta: 'Livestream Link Coming Soon',
       modalOverline: 'Upcoming Broadcast • நேரலை ஒளிபரப்பு',
@@ -116,7 +116,7 @@ export function LivestreamTopRibbon({ onOpenTheater }) {
           className="group flex min-w-0 flex-1 items-center justify-center sm:justify-start gap-2.5 text-left cursor-pointer select-none"
         >
           <StatusDot color={copy.dotColor} pulse={copy.pulse} />
-          <span className="truncate text-[0.65rem] sm:text-xs font-semibold uppercase tracking-[0.18em] text-[#FAF6EE]">
+          <span className="truncate text-[0.62rem] sm:text-xs font-semibold uppercase tracking-[0.12em] sm:tracking-[0.18em] text-[#FAF6EE]">
             <span className="sm:hidden">{copy.ribbonShort}</span>
             <span className="hidden sm:inline">{copy.ribbonLabel}</span>
           </span>
@@ -276,7 +276,7 @@ export function LivestreamTheaterModal({ isOpen, onClose }) {
             {/* Auspicious Header */}
             <div className="relative z-10 flex flex-col items-center px-7">
               <KuthuvilakkuIcon className="mb-1.5 h-6 w-4.5 text-[#8C6A14]" />
-              <div className="inline-flex items-center gap-2 text-[0.62rem] sm:text-xs font-bold uppercase tracking-[0.22em] text-[#8C6A14]">
+              <div className="inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5 text-[0.58rem] sm:text-xs font-bold uppercase tracking-[0.14em] sm:tracking-[0.22em] text-[#8C6A14]">
                 <StatusDot color={copy.dotColor} pulse={copy.pulse} />
                 <span>{copy.modalOverline}</span>
               </div>
