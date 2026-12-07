@@ -1,8 +1,9 @@
 import { useRef } from 'react'
 import { motion, useScroll, useTransform } from 'framer-motion'
 import { ChevronDown } from 'lucide-react'
+import { LivestreamHeroButton } from './EditorialLivestream'
 
-export function EditorialHero() {
+export function EditorialHero({ onOpenLivestream }) {
   const containerRef = useRef(null)
   const { scrollY } = useScroll()
 
@@ -71,11 +72,15 @@ export function EditorialHero() {
         </div>
       </motion.div>
 
-      {/* Bottom Editorial Scroll Prompt */}
+      {/* Bottom Editorial Live CTA + Scroll Prompt */}
       <motion.div
         style={{ opacity: promptOpacity }}
-        className="relative z-10 pb-8 sm:pb-10 flex flex-col items-center"
+        className="relative z-10 pb-8 sm:pb-10 flex flex-col items-center px-4"
       >
+        {onOpenLivestream && (
+          <LivestreamHeroButton onOpenTheater={onOpenLivestream} />
+        )}
+
         <a
           href="#invitation"
           onClick={scrollToInvitation}

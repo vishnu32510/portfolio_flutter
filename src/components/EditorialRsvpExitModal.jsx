@@ -3,6 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion'
 import { X, Sparkles } from 'lucide-react'
 import { ZariLotusDivider, KuthuvilakkuIcon } from './TraditionalMotifs'
 import { logInteraction } from '../services/analytics'
+import { getLivestreamState } from '../data/weddingConfig'
 
 const RSVP_STORAGE_KEY = 'noviya_vishnu_rsvp_v1'
 const EXIT_CHOICE_CACHE_KEY = 'noviya_rsvp_exit_choice_v1'
@@ -104,8 +105,10 @@ export function EditorialRsvpExitModal() {
     }
   }, [hasPreviousChoiceCached, hasAlreadySubmittedRsvp])
 
-  // Setup Exit-Intent triggers (only if no previous choice cached and no input given)
+  // Setup Exit-Intent triggers (only if no previous choice cached, no input given, and not actively live streaming)
   useEffect(() => {
+    const { active, status, hasUrl } = getLivestreamState()
+    if (active && hasUrl && (status === 'live' || status === 'replay')) return
     if (hasPreviousChoiceCached() || hasGivenAnyInput()) return
 
     // 1. Desktop: Detect mouse leaving top of browser window

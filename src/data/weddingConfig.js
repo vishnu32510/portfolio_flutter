@@ -106,6 +106,102 @@ export const WEDDING_CONFIG = {
   rsvpWebhookUrl:
     import.meta.env.VITE_RSVP_WEBHOOK_URL ||
     'https://script.google.com/macros/s/AKfycbyPBDCX6uPfGiBqTtYgv1zKsbp8EPaZM8QcKWlU32sT7FKCSWvMWg2SbhHu8xonJUY/exec',
+
+  // Wedding Day YouTube Livestream Configuration
+  livestream: {
+    // Master switch to show/hide livestream ribbon, hero button, and theater modal
+    enabled: true,
+    // When `youtubeUrl` is empty, the UI automatically displays "Livestream Link Coming Soon".
+    // As soon as you paste your YouTube Live URL below, it automatically switches to "Watch Live"
+    // with instant autoplay on click!
+    // mode: 'live' | 'auto' | 'pre' | 'replay'
+    mode: 'live',
+    // Paste your YouTube Live link here (supports youtube.com/watch?v=..., youtu.be/..., youtube.com/live/...)
+    youtubeUrl: import.meta.env.VITE_YOUTUBE_LIVESTREAM_URL || '',
+    // Optional backup stream link (e.g. second YouTube URL or Zoom link)
+    backupUrl: '',
+    title: 'Subha Muhurtham Livestream',
+    tamilLabel: 'நேரலை ஒளிபரப்பு',
+    scheduleDisplay: 'Sunday, December 13, 2026 • 10:00 AM EST',
+    startIso: '2026-12-13T09:45:00-05:00',
+    endIso: '2026-12-13T14:30:00-05:00',
+  },
+}
+
+export function extractYoutubeVideoId(url) {
+  if (!url || typeof url !== 'string') return ''
+  const trimmed = url.trim()
+  if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed
+  try {
+    const parsed = new URL(trimmed)
+    const host = parsed.hostname.replace(/^www\./, '')
+    if (host === 'youtu.be') {
+      return parsed.pathname.split('/').filter(Boolean)[0] || ''
+    }
+    if (host === 'youtube.com' || host === 'm.youtube.com') {
+      const vParam = parsed.searchParams.get('v')
+      if (vParam) return vParam
+      const parts = parsed.pathname.split('/').filter(Boolean)
+      if ((parts[0] === 'live' || parts[0] === 'embed' || parts[0] === 'shorts') && parts[1]) {
+        return parts[1]
+      }
+    }
+  } catch {
+    return ''
+  }
+  return ''
+}
+
+export function getYoutubeEmbedUrl(url, { autoplay = true, mute = false } = {}) {
+  const id = extractYoutubeVideoId(url)
+  if (!id) return ''
+  const params = new URLSearchParams({
+    rel: '0',
+    playsinline: '1',
+  })
+  if (autoplay) params.set('autoplay', '1')
+  if (mute) params.set('mute', '1')
+  return `https://www.youtube.com/embed/${id}?${params.toString()}`
+}
+
+export function getLivestreamState(nowMs = Date.now()) {
+  const cfg = WEDDING_CONFIG.livestream
+  if (!cfg) return { active: false, status: 'off', hasUrl: false }
+
+  const hasUrl = Boolean(extractYoutubeVideoId(cfg.youtubeUrl))
+
+  // Allow easy local testing via URL query param: ?stream=live | pre | replay | coming_soon | off
+  let queryOverride = null
+  if (typeof window !== 'undefined') {
+    const param = new URLSearchParams(window.location.search).get('stream')
+    if (param && ['live', 'pre', 'replay', 'coming_soon', 'off'].includes(param.toLowerCase())) {
+      queryOverride = param.toLowerCase()
+    }
+  }
+
+  if (queryOverride === 'off') return { active: false, status: 'off', hasUrl }
+  if (!cfg.enabled && !queryOverride) return { active: false, status: 'off', hasUrl }
+
+  // If no YouTube URL has been added yet, show "Link Coming Soon" instead of "Live Now"
+  if (!hasUrl && !queryOverride) {
+    return { active: true, status: 'coming_soon', hasUrl: false }
+  }
+
+  const resolvedMode = queryOverride || cfg.mode || 'auto'
+  if (
+    resolvedMode === 'coming_soon' ||
+    resolvedMode === 'pre' ||
+    resolvedMode === 'live' ||
+    resolvedMode === 'replay'
+  ) {
+    return { active: true, status: resolvedMode, hasUrl }
+  }
+
+  const startMs = new Date(cfg.startIso).getTime()
+  const endMs = new Date(cfg.endIso).getTime()
+  if (nowMs < startMs) return { active: true, status: 'pre', hasUrl }
+  if (nowMs <= endMs) return { active: true, status: 'live', hasUrl }
+  return { active: true, status: 'replay', hasUrl }
 }
 
 export function getBrideParentsDisplay(mode = 'card') {

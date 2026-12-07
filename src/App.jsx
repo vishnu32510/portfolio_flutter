@@ -9,9 +9,14 @@ import { EditorialRsvp } from './components/EditorialRsvp'
 import { EditorialFooter } from './components/EditorialFooter'
 import { EditorialPrintableInvite } from './components/EditorialPrintableInvite'
 import { EditorialRsvpExitModal } from './components/EditorialRsvpExitModal'
+import {
+  LivestreamTopRibbon,
+  LivestreamTheaterModal,
+} from './components/EditorialLivestream'
 import { trackVisitorSession } from './services/analytics'
 
 export default function App() {
+  const [isLivestreamOpen, setIsLivestreamOpen] = useState(false)
   const [isPrintMode, setIsPrintMode] = useState(() => {
     if (typeof window === 'undefined') return false
     const params = new URLSearchParams(window.location.search)
@@ -42,8 +47,11 @@ export default function App() {
   return (
     <MotionConfig reducedMotion="user">
       <div className="min-h-[100svh] flex flex-col bg-[#EBE2DB] text-[#143D27]">
+        {/* Sticky Slim Wedding-Day Livestream Top Ribbon (when enabled) */}
+        <LivestreamTopRibbon onOpenTheater={() => setIsLivestreamOpen(true)} />
+
         {/* Page 1: Candid B&W Cover with Alex Brush "Noviya & Vishnu" in beige at top, and "Scroll to enter" at bottom */}
-        <EditorialHero />
+        <EditorialHero onOpenLivestream={() => setIsLivestreamOpen(true)} />
 
         {/* Page 2: Kalyana Mandapam with New Background & Dynamic Garlands on scroll */}
         <EditorialInvitation />
@@ -65,6 +73,12 @@ export default function App() {
 
         {/* Exit-Intent RSVP Prompt (Desktop Mouseleave & Mobile Back Navigation) */}
         <EditorialRsvpExitModal />
+
+        {/* Wedding-Day YouTube Livestream Theater Modal */}
+        <LivestreamTheaterModal
+          isOpen={isLivestreamOpen}
+          onClose={() => setIsLivestreamOpen(false)}
+        />
       </div>
     </MotionConfig>
   )
