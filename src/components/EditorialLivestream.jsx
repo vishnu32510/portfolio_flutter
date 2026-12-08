@@ -24,7 +24,7 @@ function getStatusCopy(status) {
       modalHeading: 'Livestream Link Coming Soon',
       modalSubtitle:
         'Our Subha Muhurtham ceremony will be streamed live on YouTube from Serene Springs Farm. Please check back here on Sunday, December 13, 2026!',
-      placeholderTag: 'DEC 13, 2026 • 10:00 AM EST',
+      placeholderTag: 'DEC 13, 2026 • 9:30 AM EST',
     }
   }
   if (status === 'pre') {
@@ -32,15 +32,15 @@ function getStatusCopy(status) {
       dotColor: 'bg-amber-400',
       pulse: false,
       showPlayIcon: true,
-      ribbonLabel: 'Wedding Livestream • Dec 13 · 10:00 AM EST',
-      ribbonShort: 'Livestream • Dec 13 · 10 AM',
+      ribbonLabel: 'Wedding Livestream • Dec 13 · 9:30 AM EST',
+      ribbonShort: 'Livestream • Dec 13 · 9:30 AM',
       ribbonCta: 'Watch',
       heroCta: 'Watch Livestream • Dec 13',
       modalOverline: 'Wedding Livestream • நேரலை ஒளிபரப்பு',
       modalHeading: 'Join Us Virtually',
       modalSubtitle:
-        'Our Subha Muhurtham ceremony will stream live on YouTube from Serene Springs Farm on Sunday, December 13, 2026 at 10:00 AM EST. Tap Notify Me on YouTube so you don’t miss it!',
-      placeholderTag: 'UPCOMING • DEC 13 · 10:00 AM EST',
+        'Our Subha Muhurtham ceremony will stream live on YouTube from Serene Springs Farm on Sunday, December 13, 2026 at 9:30 AM EST. Tap Notify Me on YouTube so you don’t miss it!',
+      placeholderTag: 'UPCOMING • DEC 13 · 9:30 AM EST',
     }
   }
   if (status === 'replay') {
@@ -411,7 +411,7 @@ export function LivestreamTheaterModal({ isOpen, onClose }) {
                 </>
               ) : (
                 <>
-                  Save the date in your calendar and revisit this link on <strong>December 13 at 10:00 AM EST</strong> to watch live with family!
+                  Save the date in your calendar and revisit this link on <strong>December 13 at 9:30 AM EST</strong> to watch live with family!
                 </>
               )}
             </p>

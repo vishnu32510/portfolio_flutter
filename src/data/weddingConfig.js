@@ -124,8 +124,8 @@ export const WEDDING_CONFIG = {
     backupUrl: '',
     title: 'Subha Muhurtham Livestream',
     tamilLabel: 'நேரலை ஒளிபரப்பு',
-    scheduleDisplay: 'Sunday, December 13, 2026 • 10:00 AM EST',
-    startIso: '2026-12-13T09:45:00-05:00',
+    scheduleDisplay: 'Sunday, December 13, 2026 • 9:30 AM EST',
+    startIso: '2026-12-13T09:30:00-05:00',
     endIso: '2026-12-13T14:30:00-05:00',
   },
 }
