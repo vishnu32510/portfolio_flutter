@@ -111,13 +111,15 @@ export const WEDDING_CONFIG = {
   livestream: {
     // Master switch to show/hide livestream ribbon, hero button, and theater modal
     enabled: true,
-    // When `youtubeUrl` is empty, the UI automatically displays "Livestream Link Coming Soon".
-    // As soon as you paste your YouTube Live URL below, it automatically switches to "Watch Live"
-    // with instant autoplay on click!
-    // mode: 'live' | 'auto' | 'pre' | 'replay'
-    mode: 'live',
+    // 'auto' shows the scheduled livestream before Dec 13 9:45 AM EST, automatically switches
+    // to pulsing red "LIVE NOW • Watch Live Ceremony" on Dec 13 (9:45 AM - 2:30 PM EST),
+    // and then switches to "Watch Wedding Replay" afterward.
+    // mode: 'auto' | 'live' | 'pre' | 'replay'
+    mode: 'auto',
     // Paste your YouTube Live link here (supports youtube.com/watch?v=..., youtu.be/..., youtube.com/live/...)
-    youtubeUrl: import.meta.env.VITE_YOUTUBE_LIVESTREAM_URL || '',
+    youtubeUrl:
+      import.meta.env.VITE_YOUTUBE_LIVESTREAM_URL ||
+      'https://youtube.com/live/ZtAumCRUSSM',
     // Optional backup stream link (e.g. second YouTube URL or Zoom link)
     backupUrl: '',
     title: 'Subha Muhurtham Livestream',

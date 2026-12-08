@@ -32,14 +32,14 @@ function getStatusCopy(status) {
       dotColor: 'bg-amber-400',
       pulse: false,
       showPlayIcon: true,
-      ribbonLabel: 'Livestream Begins 10:00 AM EST',
-      ribbonShort: 'Stream at 10 AM EST',
-      ribbonCta: 'Preview',
-      heroCta: 'Livestream • 10:00 AM EST',
-      modalOverline: 'Upcoming Broadcast • நேரலை ஒளிபரப்பு',
+      ribbonLabel: 'Wedding Livestream • Dec 13 · 10:00 AM EST',
+      ribbonShort: 'Livestream • Dec 13 · 10 AM',
+      ribbonCta: 'Watch',
+      heroCta: 'Watch Livestream • Dec 13',
+      modalOverline: 'Wedding Livestream • நேரலை ஒளிபரப்பு',
       modalHeading: 'Join Us Virtually',
       modalSubtitle:
-        'Our Subha Muhurtham ceremony will be broadcast live from Serene Springs Farm on Sunday, December 13, 2026 at 10:00 AM EST.',
+        'Our Subha Muhurtham ceremony will stream live on YouTube from Serene Springs Farm on Sunday, December 13, 2026 at 10:00 AM EST. Tap Notify Me on YouTube so you don’t miss it!',
       placeholderTag: 'UPCOMING • DEC 13 · 10:00 AM EST',
     }
   }
