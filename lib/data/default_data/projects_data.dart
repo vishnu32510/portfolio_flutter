@@ -56,7 +56,7 @@ class ProjectsData {
         imageUrl:
             'https://raw.githubusercontent.com/vishnu32510/travel_timeline/main/assets/icon/app_icon.png',
         description:
-            '100% offline, privacy-first Flutter app turning Google Maps Timeline exports (.json/.zip) into an Editorial Atlas travel replay with curved flight arcs, dynamic transport counters, Reel export, and isolate-based state/country unlocking.',
+            '100% offline, privacy-first Flutter app turning Google Maps Timeline exports (.json/.zip) into an Editorial Atlas travel replay with curved flight arcs, dynamic transport counters, MP4 Reel export, and isolate-based state/country unlocking.',
         techStack: [
           'Flutter',
           'Dart',
@@ -67,8 +67,11 @@ class ProjectsData {
           'iOS',
           'Android',
         ],
-        status: 'Completed (iOS & Android)',
+        status: 'Live (App Store & Web)',
         githubRepoLink: 'https://github.com/vishnu32510/travel_timeline',
+        demoLink: 'https://vishnu32510.github.io/travel_timeline/app/',
+        appStoreLink:
+            'https://apps.apple.com/us/app/roamline-timeline-visualizer/id6852888294',
       ),
       Project(
         name: "LinkedIn AI Assistant",

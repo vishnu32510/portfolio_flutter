@@ -398,10 +398,10 @@ class _ProjectItemNewState extends State<ProjectItemNew> {
                             height: 1,
                           ),
                           SizedBox(height: AppSizes.spacingSmallRegular),
-                          Row(
-                            mainAxisAlignment: MainAxisAlignment.start,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            mainAxisSize: MainAxisSize.min,
+                          Wrap(
+                            spacing: AppSizes.spacingLarge,
+                            runSpacing: AppSizes.spacingSmall,
+                            crossAxisAlignment: WrapCrossAlignment.center,
                             children: [
                               if (widget.project.githubRepoLink != null)
                                 _buildLink(
@@ -410,15 +410,19 @@ class _ProjectItemNewState extends State<ProjectItemNew> {
                                   'Code',
                                   widget.project.githubRepoLink!,
                                 ),
-                              if (widget.project.githubRepoLink != null &&
-                                  widget.project.demoLink != null)
-                                SizedBox(width: AppSizes.spacingLarge),
                               if (widget.project.demoLink != null)
                                 _buildLink(
                                   context,
                                   FontAwesomeIcons.upRightFromSquare,
                                   'Demo',
                                   widget.project.demoLink!,
+                                ),
+                              if (widget.project.appStoreLink != null)
+                                _buildLink(
+                                  context,
+                                  FontAwesomeIcons.appStoreIos,
+                                  'App Store',
+                                  widget.project.appStoreLink!,
                                 ),
                             ],
                           ),

@@ -20,6 +20,7 @@ class Project {
   final String? status;
   final String? githubRepoLink;
   final String? demoLink;
+  final String? appStoreLink;
   final String? googlePlay;
   final String? gifUrl;
 
@@ -33,6 +34,7 @@ class Project {
     this.status,
     this.githubRepoLink,
     this.demoLink,
+    this.appStoreLink,
     this.googlePlay,
     this.gifUrl,
   });
@@ -61,6 +63,7 @@ class Project {
       demoLink:
           data['demoLink'] ??
           data['previewLink'], // Support both for backward compatibility
+      appStoreLink: data['appStoreLink'],
       googlePlay: data['googlePlay'],
       gifUrl: data['gifUrl'],
     );
@@ -77,6 +80,7 @@ class Project {
       if (status != null) 'status': status,
       if (githubRepoLink != null) 'githubRepoLink': githubRepoLink,
       if (demoLink != null) 'demoLink': demoLink,
+      if (appStoreLink != null) 'appStoreLink': appStoreLink,
       if (googlePlay != null) 'googlePlay': googlePlay,
       if (gifUrl != null) 'gifUrl': gifUrl,
     };
