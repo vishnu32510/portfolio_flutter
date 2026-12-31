@@ -4,6 +4,73 @@ class ProjectsData {
   static List<Project> getProjects() {
     return const [
       Project(
+        name: 'Storm Desk',
+        tags: [
+          ProjectTag.featured,
+          ProjectTag.ai,
+          ProjectTag.backend,
+          ProjectTag.web,
+        ],
+        imageUrl:
+            'https://raw.githubusercontent.com/vishnu32510/storm-desk/main/docs/architecture.jpg',
+        description:
+            'Source-grounded NOAA 2025 US storm underwriting intelligence platform with Google ADK multi-turn Q&A, read-only SQLite + FTS5 tool sandbox, deterministic Pydantic extraction, React + Leaflet evidence map, and telemetry.',
+        techStack: [
+          'Python',
+          'FastAPI',
+          'Google ADK',
+          'Gemini API',
+          'SQLite FTS5',
+          'React.js',
+          'Tailwind CSS',
+          'Google Cloud Run',
+        ],
+        status: 'Live (Web & API)',
+        githubRepoLink: 'https://github.com/vishnu32510/storm-desk',
+        demoLink: 'https://stormdesk.vishnupriyan.dev',
+      ),
+      Project(
+        name: 'Storm Desk Mobile',
+        tags: [ProjectTag.featured, ProjectTag.ai, ProjectTag.mobile],
+        imageUrl:
+            'https://raw.githubusercontent.com/vishnu32510/storm-desk-flutter/main/assets/icon/app_icon.png',
+        description:
+            'iOS & Android Flutter client for Storm Desk NOAA storm Q&A with multi-turn ADK Chat, Gemini & Groq model switcher, interactive OpenStreetMap pins, verbatim quote inspector, theme switcher, and biometric app lock.',
+        techStack: [
+          'Flutter',
+          'Dart',
+          'Bloc',
+          'GetIt',
+          'OpenStreetMap',
+          'Biometrics',
+          'Xcode Cloud',
+          'Fastlane',
+        ],
+        status: 'Live on App Store',
+        githubRepoLink: 'https://github.com/vishnu32510/storm-desk-flutter',
+        demoLink: 'https://apps.apple.com/us/app/storm-desk/id6849604162',
+      ),
+      Project(
+        name: 'RoamLine: Travel Timeline',
+        tags: [ProjectTag.featured, ProjectTag.mobile, ProjectTag.web],
+        imageUrl:
+            'https://raw.githubusercontent.com/vishnu32510/travel_timeline/main/assets/icon/app_icon.png',
+        description:
+            '100% offline, privacy-first Flutter app turning Google Maps Timeline exports (.json/.zip) into an Editorial Atlas travel replay with curved flight arcs, dynamic transport counters, Reel export, and isolate-based state/country unlocking.',
+        techStack: [
+          'Flutter',
+          'Dart',
+          'Bloc',
+          'GetIt',
+          'Dart Isolates',
+          'Offline GIS',
+          'iOS',
+          'Android',
+        ],
+        status: 'Completed (iOS & Android)',
+        githubRepoLink: 'https://github.com/vishnu32510/travel_timeline',
+      ),
+      Project(
         name: "LinkedIn AI Assistant",
         tags: [
           ProjectTag.featured,
